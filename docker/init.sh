@@ -3,6 +3,8 @@
 if [ -d "/home/frappe/frappe-bench/apps/frappe" ]; then
     echo "Bench already exists, skipping init"
     cd frappe-bench
+    # Listen on all interfaces so the port published by Docker reaches the server
+    sed -i -E 's/bench serve +--port 8000$/bench serve --host 0.0.0.0 --port 8000/' ./Procfile
     bench start
 else
     echo "Creating new bench..."
@@ -23,6 +25,8 @@ bench set-redis-socketio-host redis://redis:6379
 # Remove redis, watch from Procfile
 sed -i '/redis/d' ./Procfile
 sed -i '/watch/d' ./Procfile
+# Listen on all interfaces so the port published by Docker reaches the server
+sed -i -E 's/bench serve +--port 8000$/bench serve --host 0.0.0.0 --port 8000/' ./Procfile
 
 bench get-app payments
 bench get-app lms
