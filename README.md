@@ -24,6 +24,67 @@
 	<a href="https://github.com/frappe/lms/actions?query=branch%3Aversion-16+event%3Aworkflow_dispatch"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffrappe%2Flms%2Fbranch-test-badges%2Fversion-16.json" alt="version-16 branch tests" /></a>
 </div>
 
+## 🚀 Quick start: run it on your computer
+
+You only need **Docker**. Everything else (Python, Node, database) runs inside containers.
+
+### 1. Install Docker
+
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it. Wait until it says Docker is running.
+
+> **Tip:** in Docker Desktop → **Settings → Resources**, give Docker at least **4 GB of memory**. With less, the first build can fail.
+
+### 2. Get the code
+
+```bash
+git clone git@github.com:AnasMSN/frappelms.git
+cd frappelms/docker
+```
+
+### 3. Start it
+
+```bash
+docker compose up -d
+```
+
+- **First time:** takes about **10–20 minutes** (it downloads and builds everything). Watch progress with `docker compose logs -f frappe` and wait for a line like `Running on http://...:8000`. Press `Ctrl+C` to stop watching (the LMS keeps running).
+- **After that:** it starts in a few seconds.
+
+### 4. Open it
+
+Go to **http://lms.localhost:8000/lms**
+
+| Username | Password |
+|---|---|
+| `Administrator` | `admin` |
+
+The first time you log in, finish the short setup wizard. It also creates a demo course you can explore.
+
+> ⚠️ These login details are for local use only. Change the password before anyone else can reach the site.
+
+### Everyday commands
+
+Run these from the `docker` folder.
+
+| What you want | Command |
+|---|---|
+| Start the LMS | `docker compose up -d` |
+| Stop the LMS (your data is kept) | `docker compose down` |
+| See what's happening / errors | `docker compose logs -f frappe` |
+| Check it's running | `docker compose ps` |
+| ❗ Wipe everything and start fresh | `docker compose down -v` |
+
+Your courses, users and settings are saved in Docker volumes, so stopping and starting never loses them. Only `down -v` deletes them, and the next start then repeats the full first-time build.
+
+### Troubleshooting
+
+- **Page won't load right after starting:** on the first run the build is still going. Check `docker compose logs -f frappe`.
+- **`port is already allocated`:** something else is using port 8000 or 9000. Stop it, or change the left-hand port numbers in `docker/docker-compose.yml` (for example `8080:8000`) and open that port instead.
+- **Build stops with `Killed`:** Docker ran out of memory. Raise it to 4 GB or more (see step 1), then run `docker compose down -v` and `docker compose up -d`.
+- **`lms.localhost` doesn't open:** try **http://localhost:8000/lms**.
+
+For details on the Docker setup, see [docker-installation.md](docker-installation.md).
+
 ## Frappe Learning
 Frappe Learning is an easy-to-use learning system that helps you bring structure to your content.
 
