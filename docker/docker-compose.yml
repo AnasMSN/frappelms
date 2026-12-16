@@ -23,9 +23,13 @@ services:
     working_dir: /home/frappe
     volumes:
       - .:/workspace
+      # Keep the bench (and the Python/Node tools it links to) across
+      # `docker compose down`, so restarts skip the long first-time build
+      - frappe-home:/home/frappe
     ports:
       - 8000:8000
       - 9000:9000
 
 volumes:
   mariadb-data:
+  frappe-home:

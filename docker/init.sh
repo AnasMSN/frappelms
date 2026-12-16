@@ -5,7 +5,7 @@ if [ -d "/home/frappe/frappe-bench/apps/frappe" ]; then
     cd frappe-bench
     # Listen on all interfaces so the port published by Docker reaches the server
     sed -i -E 's/bench serve +--port 8000$/bench serve --host 0.0.0.0 --port 8000/' ./Procfile
-    bench start
+    exec bench start
 else
     echo "Creating new bench..."
 fi
@@ -43,4 +43,4 @@ bench --site lms.localhost set-config developer_mode 1
 bench --site lms.localhost clear-cache
 bench use lms.localhost
 
-bench start
+exec bench start
